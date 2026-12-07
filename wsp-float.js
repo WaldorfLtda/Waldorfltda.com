@@ -1,4 +1,16 @@
 (function () {
+  // Etiqueta de Google Ads (AW-18619995737), cargada en todas las páginas que usan este archivo
+  if (!window.gtag) {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18619995737';
+    document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'AW-18619995737');
+  }
+
   var style = document.createElement('style');
   style.textContent =
     '.wsp-float{position:fixed;bottom:22px;right:22px;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.25);z-index:9999;transition:transform 0.25s ease, box-shadow 0.25s ease;}' +
@@ -21,7 +33,10 @@
   // Registra en Meta como "Lead" cada clic a WhatsApp, en cualquier botón del sitio
   document.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (link && window.fbq) fbq('track', 'Lead', { content_name: 'WhatsApp' });
+    if (!link) return;
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'WhatsApp' });
+    // Conversión Google Ads "Clic WhatsApp web"
+    if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18619995737/wtURCJftjMcdENms2q5F', value: 1.0, currency: 'CLP' });
   });
 
   if (document.readyState === 'loading') {
